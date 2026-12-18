@@ -1,0 +1,22 @@
+[
+  {
+    "crop": "wheat",
+    "state": "ALL",
+    "version": 1,
+    "status": "APPROVED",
+    "templateEn": "SAMPLE — MUST BE REVIEWED BY AGRICULTURE EXPERTS BEFORE USE. During high frost risk, irrigate wheat fields before nightfall as wet soil retains heat better. Apply light straw mulch around plant bases. Avoid nitrogen fertiliser during frost periods. If temperatures drop below 2°C for more than 2 hours, consider covering young plants. Consult your local KVK for field-specific advice.",
+    "templateHi": "नमूना — उपयोग से पहले कृषि विशेषज्ञों द्वारा समीक्षा की जानी चाहिए। उच्च पाले के जोखिम के दौरान, शाम होने से पहले गेहूं के खेतों में सिंचाई करें क्योंकि गीली मिट्टी गर्मी बेहतर बनाए रखती है। पौधों की जड़ों के पास हल्की पुआल बिछाएं। पाले के दौरान नाइट्रोजन उर्वरक से बचें। यदि तापमान 2 घंटे से अधिक के लिए 2°C से नीचे जाए, तो छोटे पौधों को ढकने पर विचार करें। स्थान-विशिष्ट सलाह के लिए अपने स्थानीय KVK से संपर्क करें।",
+    "sourceCitation": "SAMPLE: Based on ICAR wheat cultivation guidelines. Reference: ICAR-IIWBR Karnal. Version 1.0 — to be replaced with verified content.",
+    "effectiveFrom": "2024-11-01"
+  },
+  {
+    "crop": "mustard",
+    "state": "ALL",
+    "version": 1,
+    "status": "APPROVED",
+    "templateEn": "SAMPLE — MUST BE REVIEWED BY AGRICULTURE EXPERTS BEFORE USE. During high frost risk for mustard, cover young plants with cloth or plastic sheets overnight. Light irrigation before expected frost helps protect the crop. If frost is forecast during flowering stage, consider early harvest of mature pods. Apply potassium-rich fertiliser to strengthen cold resistance. Consult your local KVK.",
+    "templateHi": "नमूना — उपयोग से पहले कृषि विशेषज्ञों द्वारा समीक्षा की जानी चाहिए। सरसों के लिए उच्च पाले के जोखिम के दौरान, रात में छोटे पौधों को कपड़े या प्लास्टिक की चादर से ढकें। पाले से पहले हल्की सिंचाई फसल को बचाने में मदद करती है। यदि फूल आने के चरण में पाले का पूर्वानुमान हो, तो परिपक्व फलियों की जल्दी कटाई पर विचार करें। स्थान-विशिष्ट सलाह के लिए अपने स्थानीय KVK से संपर्क करें।",
+    "sourceCitation": "SAMPLE: Based on ICAR mustard cultivation guidelines. Version 1.0 — to be replaced with verified content.",
+    "effectiveFrom": "2024-11-01"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "name": "kisanfrost",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "functions/*",
+    "functions/pipeline/*",
+    "functions/auth/*",
+    "cdk"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "lint": "eslint . --ext .ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}

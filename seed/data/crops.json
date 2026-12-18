@@ -1,0 +1,44 @@
+[
+  {
+    "cropId": "wheat",
+    "nameEn": "Wheat",
+    "nameLocal": { "hi": "गेहूं", "pa": "ਕਣਕ", "mr": "गहू", "bn": "গম", "gu": "ઘઉં", "ta": "கோதுமை", "te": "గోధుమ", "kn": "ಗೋಧಿ", "en": "Wheat" },
+    "states": ["PB", "HR", "UP", "MP", "RJ", "GJ", "UK", "HP", "BR", "WB"],
+    "frostSensitivity": "MEDIUM"
+  },
+  {
+    "cropId": "mustard",
+    "nameEn": "Mustard",
+    "nameLocal": { "hi": "सरसों", "pa": "ਸਰ੍ਹੋਂ", "mr": "मोहरी", "bn": "সরিষা", "gu": "રાઈ", "ta": "கடுகு", "te": "ఆవాలు", "kn": "ಸಾಸಿವೆ", "en": "Mustard" },
+    "states": ["RJ", "UP", "HR", "MP", "GJ", "WB", "BR"],
+    "frostSensitivity": "HIGH"
+  },
+  {
+    "cropId": "potato",
+    "nameEn": "Potato",
+    "nameLocal": { "hi": "आलू", "pa": "ਆਲੂ", "mr": "बटाटा", "bn": "আলু", "gu": "બટાકા", "ta": "உருளைக்கிழங்கு", "te": "బంగాళాదుంప", "kn": "ಆಲೂಗಡ್ಡೆ", "en": "Potato" },
+    "states": ["UP", "WB", "BR", "GJ", "MH", "MP", "PB", "HR"],
+    "frostSensitivity": "HIGH"
+  },
+  {
+    "cropId": "tomato",
+    "nameEn": "Tomato",
+    "nameLocal": { "hi": "टमाटर", "pa": "ਟਮਾਟਰ", "mr": "टोमॅटो", "bn": "টমেটো", "gu": "ટામેટા", "ta": "தக்காளி", "te": "టమాటా", "kn": "ಟೊಮೇಟೊ", "en": "Tomato" },
+    "states": ["MH", "AP", "KA", "TS", "MP", "UP", "GJ"],
+    "frostSensitivity": "HIGH"
+  },
+  {
+    "cropId": "rice",
+    "nameEn": "Rice",
+    "nameLocal": { "hi": "चावल", "pa": "ਚਾਵਲ", "mr": "भात", "bn": "ধান", "gu": "ચોખા", "ta": "அரிசி", "te": "వరి", "kn": "ಅಕ್ಕಿ", "en": "Rice" },
+    "states": ["WB", "UP", "PB", "AP", "TS", "OD", "CG", "AS", "BR"],
+    "frostSensitivity": "HIGH"
+  },
+  {
+    "cropId": "sugarcane",
+    "nameEn": "Sugarcane",
+    "nameLocal": { "hi": "गन्ना", "pa": "ਗੰਨਾ", "mr": "ऊस", "bn": "আখ", "gu": "શેરડી", "ta": "கரும்பு", "te": "చెరకు", "kn": "ಕಬ್ಬು", "en": "Sugarcane" },
+    "states": ["UP", "MH", "KA", "TN", "AP", "GJ", "HR", "PB"],
+    "frostSensitivity": "MEDIUM"
+  }
+]
