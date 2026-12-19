@@ -1,0 +1,10 @@
+{
+    "compilerOptions":  {
+                            "paths":  {
+                                          "@kisanfrost/shared":  [
+                                                                     "../../shared/src/index.ts"
+                                                                 ]
+                                      }
+                        },
+    "extends":  "../../tsconfig.json"
+}

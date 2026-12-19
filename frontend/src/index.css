@@ -1,8 +1,42 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green-dark:   #1a3d2b;
+  --green-mid:    #1a7f3c;
+  --green-light:  #e8f0eb;
+  --green-sage:   #f0f4f0;
+  --gold:         #f5a623;
+  --gold-light:   #fef3dc;
+  --red-risk:     #d32f2f;
+  --red-light:    #fdecea;
+  --orange-risk:  #f57c00;
+  --orange-light: #fff3e0;
+  --blue-light:   #e8eef8;
+  --text-dark:    #1a1a1a;
+  --text-mid:     #444;
+  --text-light:   #777;
+  --border:       #e0e5e0;
+  --white:        #ffffff;
+  --sidebar-w:    220px;
+}
 
 body {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  background: #f0fdf4;
-  color: #1a1a1a;
-  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--green-sage);
+  line-height: 1.5;
 }
+
+h1,h2,h3 { font-family: 'Playfair Display', serif; }
+
+a { text-decoration: none; color: inherit; }
+
+button { cursor: pointer; font-family: inherit; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cdd5cd; border-radius: 3px; }
