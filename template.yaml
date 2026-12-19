@@ -12,7 +12,7 @@ Parameters:
 
 Globals:
   Function:
-    Runtime: nodejs22.x
+    Runtime: nodejs20.x
     Timeout: 30
     MemorySize: 256
     Environment:
