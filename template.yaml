@@ -37,6 +37,8 @@ Resources:
         AllowOrigins:
           - "http://localhost:5173"
           - "https://www.kisanfrost.in"
+          - "https://kisanfrost-cipher.amplify.app"
+          - "https://main.kisanfrost-cipher.amplify.app"
         AllowHeaders:
           - "Content-Type"
           - "Authorization"
