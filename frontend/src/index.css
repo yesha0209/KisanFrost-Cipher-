@@ -1,42 +1,87 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --green-dark:   #1a3d2b;
-  --green-mid:    #1a7f3c;
-  --green-light:  #e8f0eb;
-  --green-sage:   #f0f4f0;
-  --gold:         #f5a623;
-  --gold-light:   #fef3dc;
-  --red-risk:     #d32f2f;
-  --red-light:    #fdecea;
-  --orange-risk:  #f57c00;
-  --orange-light: #fff3e0;
-  --blue-light:   #e8eef8;
-  --text-dark:    #1a1a1a;
-  --text-mid:     #444;
-  --text-light:   #777;
-  --border:       #e0e5e0;
-  --white:        #ffffff;
-  --sidebar-w:    220px;
+  --bg: #FAFAF7;
+  --green: #14532D;
+  --green-light: #166534;
+  --green-muted: #4A7C59;
+  --frost: #DBEAFE;
+  --frost-dark: #93C5FD;
+  --mustard: #EAB308;
+  --mustard-dark: #CA8A04;
+  --hero-bg: #0B1A12;
+  --text: #1C1C1C;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --white: #FFFFFF;
+  --risk-high: #DC2626;
+  --risk-medium: #F59E0B;
+  --risk-low: #16A34A;
+  --f-serif: 'Playfair Display', Georgia, serif;
+  --f-sans: 'Inter', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', monospace;
+  --r: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
 }
+
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  color: var(--text-dark);
-  background: var(--green-sage);
-  line-height: 1.5;
+  font-family: var(--f-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1,h2,h3 { font-family: 'Playfair Display', serif; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
 
-a { text-decoration: none; color: inherit; }
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 
-button { cursor: pointer; font-family: inherit; }
-
-/* ── Scrollbar ── */
+/* scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #cdd5cd; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+/* utility */
+.serif { font-family: var(--f-serif); }
+.mono  { font-family: var(--f-mono); }
+
+/* animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes frost-fall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+@keyframes shimmer {
+  0%,100% { opacity: 0.4; }
+  50%     { opacity: 0.9; }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.fade-up { animation: fadeUp 0.6s ease both; }
+.fade-up-1 { animation-delay: 0.1s; }
+.fade-up-2 { animation-delay: 0.2s; }
+.fade-up-3 { animation-delay: 0.3s; }
+.fade-up-4 { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

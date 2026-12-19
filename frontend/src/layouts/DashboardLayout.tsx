@@ -1,231 +1,95 @@
-import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom'
-import {
-  LayoutDashboard,
-  CloudSun,
-  Snowflake,
-  Wheat,
-  BookOpen,
-  MessageSquare,
-  BarChart2,
-  Bell,
-  User,
-  Settings,
-  LogOut,
-  MapPin,
-} from 'lucide-react'
+import { useState } from 'react'
+import { Outlet, NavLink, useNavigate } from 'react-router-dom'
+import DemoBanner from '../components/DemoBanner'
+import { DEMO_USER } from '../data/mockData'
 
-const NAV_ITEMS = [
-  { to: '/demo/dashboard',      label: 'Dashboard',              Icon: LayoutDashboard },
-  { to: '/demo/weather',        label: 'Weather Monitoring',     Icon: CloudSun },
-  { to: '/demo/risk',           label: 'Frost Risk Detection',   Icon: Snowflake },
-  { to: '/demo/crops',          label: 'My Crops',               Icon: Wheat },
-  { to: '/demo/advisory',       label: 'Crop Advisory',          Icon: BookOpen },
-  { to: '/demo/assistant',      label: 'AI Farming Assistant',   Icon: MessageSquare },
-  { to: '/demo/reports',        label: 'Reports & Analytics',    Icon: BarChart2 },
-  { to: '/demo/notifications',  label: 'Notifications',          Icon: Bell, badge: 3 },
-  { to: '/demo/profile',        label: 'My Profile',             Icon: User },
-  { to: '/demo/settings',       label: 'Settings',               Icon: Settings },
+const NAV = [
+  { to: '/dashboard/home',          icon: '🏠', label: 'Dashboard' },
+  { to: '/dashboard/weather',       icon: '🌤️', label: 'Weather' },
+  { to: '/dashboard/crops',         icon: '🌾', label: 'My Crops' },
+  { to: '/dashboard/advisory',      icon: '📋', label: 'Advisory' },
+  { to: '/dashboard/assistant',     icon: '💬', label: 'AI Assistant' },
+  { to: '/dashboard/reports',       icon: '📊', label: 'Reports' },
+  { to: '/dashboard/notifications', icon: '🔔', label: 'Alerts' },
 ]
-
-const PAGE_LABELS: Record<string, string> = {
-  dashboard:     'Dashboard',
-  weather:       'Weather Monitoring',
-  risk:          'Frost Risk Detection',
-  crops:         'My Crops',
-  advisory:      'Crop Advisory',
-  assistant:     'AI Farming Assistant',
-  reports:       'Reports & Analytics',
-  notifications: 'Notifications',
-  profile:       'My Profile',
-  settings:      'Settings',
-}
 
 export default function DashboardLayout() {
   const navigate = useNavigate()
-  const location = useLocation()
-  const segment = location.pathname.split('/').filter(Boolean).pop() ?? 'dashboard'
-  const pageLabel = PAGE_LABELS[segment] ?? 'Dashboard'
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--green-sage)' }}>
-      {/* ── Sidebar ── */}
-      <aside style={{
-        width: 'var(--sidebar-w)',
-        minWidth: 'var(--sidebar-w)',
-        background: 'var(--green-dark)',
-        display: 'flex',
-        flexDirection: 'column',
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        height: '100vh',
-        zIndex: 100,
-        overflowY: 'auto',
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#F3F4F6' }}>
+      <DemoBanner />
+
+      {/* Top bar */}
+      <header style={{
+        background: '#14532D', color: '#fff',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '0 20px', height: 56, flexShrink: 0,
+        boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
       }}>
-        {/* Logo */}
-        <div style={{ padding: '20px 16px 16px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Snowflake size={22} color="#7ec8e3" strokeWidth={2} />
-            <span style={{ fontFamily: "'Playfair Display', serif", fontSize: 17, fontWeight: 700, color: '#fff', letterSpacing: 0.3 }}>
-              KisanFrost
-            </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <button onClick={() => setSidebarOpen(o => !o)} style={{
+            background: 'none', border: 'none', color: '#fff', fontSize: 20, padding: 4,
+            display: 'flex', alignItems: 'center',
+          }}>☰</button>
+          <span style={{ fontFamily: 'var(--f-serif)', fontSize: 18, fontWeight: 700 }}>❄ KisanFrost</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <span style={{ fontSize: 13, opacity: 0.85 }}>📍 {DEMO_USER.location}</span>
+          <div style={{
+            width: 34, height: 34, borderRadius: '50%',
+            background: '#EAB308', color: '#14532D',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontWeight: 700, fontSize: 14,
+          }}>
+            {DEMO_USER.name[0]}
           </div>
+          <button onClick={() => navigate('/')} style={{
+            background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.3)',
+            color: '#fff', borderRadius: 6, padding: '5px 12px', fontSize: 12, cursor: 'pointer',
+          }}>Logout</button>
         </div>
+      </header>
 
-        {/* Section label */}
-        <div style={{ padding: '14px 16px 6px' }}>
-          <span style={{ fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: 1.2, textTransform: 'uppercase' }}>
-            Farmer Workspace
-          </span>
-        </div>
-
-        {/* Nav */}
-        <nav style={{ flex: 1, padding: '0 8px' }}>
-          {NAV_ITEMS.map(({ to, label, Icon, badge }) => (
-            <NavLink
-              key={to}
-              to={to}
-              style={({ isActive }) => ({
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '9px 10px',
-                borderRadius: 8,
-                marginBottom: 2,
-                color: isActive ? '#fff' : 'rgba(255,255,255,0.65)',
-                background: isActive ? 'rgba(255,255,255,0.12)' : 'transparent',
-                borderLeft: isActive ? '3px solid #7ec8e3' : '3px solid transparent',
-                fontSize: 13,
-                fontWeight: isActive ? 600 : 400,
-                transition: 'all 0.15s',
-                textDecoration: 'none',
-              })}
-            >
-              <Icon size={15} strokeWidth={1.8} />
-              <span style={{ flex: 1 }}>{label}</span>
-              {badge ? (
-                <span style={{
-                  background: '#d32f2f',
-                  color: '#fff',
-                  borderRadius: 10,
-                  fontSize: 10,
-                  fontWeight: 700,
-                  padding: '1px 6px',
-                  minWidth: 18,
-                  textAlign: 'center',
-                }}>
-                  {badge}
-                </span>
-              ) : null}
-            </NavLink>
-          ))}
-        </nav>
-
-        {/* Exit demo */}
-        <div style={{ padding: '12px 8px 20px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <button
-            onClick={() => navigate('/')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              width: '100%',
-              padding: '9px 10px',
-              borderRadius: 8,
-              background: 'transparent',
-              border: '1px solid rgba(255,255,255,0.15)',
-              color: 'rgba(255,255,255,0.65)',
-              fontSize: 13,
-              fontWeight: 400,
-              cursor: 'pointer',
-            }}
-          >
-            <LogOut size={15} strokeWidth={1.8} />
-            Exit demo
-          </button>
-        </div>
-      </aside>
-
-      {/* ── Main area ── */}
-      <div style={{ marginLeft: 'var(--sidebar-w)', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-        {/* Top bar */}
-        <header style={{
-          height: 52,
+      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+        {/* Sidebar */}
+        <aside style={{
+          width: sidebarOpen ? 220 : 64,
           background: '#fff',
-          borderBottom: '1px solid var(--border)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '0 24px',
-          position: 'sticky',
-          top: 0,
-          zIndex: 50,
+          borderRight: '1px solid #E5E7EB',
+          display: 'flex', flexDirection: 'column',
+          transition: 'width 0.25s ease',
+          overflow: 'hidden', flexShrink: 0,
         }}>
-          {/* Breadcrumb */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--text-light)' }}>
-            <span>Workspace</span>
-            <span style={{ fontSize: 11 }}>›</span>
-            <span style={{ color: 'var(--text-dark)', fontWeight: 500 }}>{pageLabel}</span>
-          </div>
-
-          {/* Right cluster */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, color: 'var(--text-mid)' }}>
-              <MapPin size={13} strokeWidth={1.8} color="var(--green-mid)" />
-              <span>Ludhiana, Punjab</span>
+          {/* User info */}
+          {sidebarOpen && (
+            <div style={{ padding: '16px 14px 12px', borderBottom: '1px solid #F3F4F6' }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#14532D' }}>{DEMO_USER.name}</div>
+              <div style={{ fontSize: 11, color: '#6B7280', marginTop: 2 }}>{DEMO_USER.location}</div>
             </div>
-            <button
-              onClick={() => navigate('/demo/notifications')}
-              style={{ background: 'none', border: 'none', padding: 4, display: 'flex', alignItems: 'center', position: 'relative', color: 'var(--text-mid)' }}
-            >
-              <Bell size={18} strokeWidth={1.8} />
-              <span style={{ position: 'absolute', top: 2, right: 2, width: 7, height: 7, background: '#d32f2f', borderRadius: '50%', border: '1.5px solid #fff' }} />
-            </button>
-            <div style={{
-              width: 32,
-              height: 32,
-              borderRadius: '50%',
-              background: 'var(--green-dark)',
-              color: '#fff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 12,
-              fontWeight: 700,
-              letterSpacing: 0.5,
-            }}>
-              HS
-            </div>
-          </div>
-        </header>
+          )}
 
-        {/* Mock banner */}
-        <div style={{
-          background: '#dbeafe',
-          borderBottom: '1px solid #bfdbfe',
-          padding: '8px 24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: 12.5,
-          color: '#1e40af',
-        }}>
-          <span>🧪 <strong>Mock farmer workspace.</strong> Sample data only; changes reset on refresh.</span>
-          <a
-            href="#"
-            style={{
-              color: '#1d4ed8',
-              fontWeight: 600,
-              fontSize: 12,
-              textDecoration: 'underline',
-            }}
-          >
-            Create a real account →
-          </a>
-        </div>
+          <nav style={{ flex: 1, padding: '8px 0' }}>
+            {NAV.map(({ to, icon, label }) => (
+              <NavLink key={to} to={to} style={({ isActive }) => ({
+                display: 'flex', alignItems: 'center', gap: 10,
+                padding: '10px 14px', fontSize: 13.5, fontWeight: 500,
+                color: isActive ? '#14532D' : '#374151',
+                background: isActive ? '#F0FDF4' : 'transparent',
+                borderLeft: isActive ? '3px solid #14532D' : '3px solid transparent',
+                transition: 'all 0.15s', textDecoration: 'none',
+                whiteSpace: 'nowrap',
+              })}>
+                <span style={{ fontSize: 18, flexShrink: 0 }}>{icon}</span>
+                {sidebarOpen && <span>{label}</span>}
+              </NavLink>
+            ))}
+          </nav>
+        </aside>
 
-        {/* Page content */}
-        <main style={{ flex: 1, padding: '24px', overflowY: 'auto' }}>
+        {/* Main content */}
+        <main style={{ flex: 1, overflow: 'auto', padding: 20 }}>
           <Outlet />
         </main>
       </div>

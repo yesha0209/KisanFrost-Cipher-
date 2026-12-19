@@ -1,266 +1,109 @@
 import { useNavigate } from 'react-router-dom'
-import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-} from 'recharts'
-import { Thermometer, Droplets, Wind, Snowflake, ChevronRight, Bell } from 'lucide-react'
-
-/* ── Shared design tokens ── */
-const C = {
-  greenDark: '#1a3d2b',
-  greenMid:  '#1a7f3c',
-  gold:      '#f5a623',
-  border:    '#e0e5e0',
-  sage:      '#f0f4f0',
-  white:     '#ffffff',
-}
-
-const card: React.CSSProperties = {
-  background: C.white,
-  borderRadius: 12,
-  border: `1px solid ${C.border}`,
-  padding: 20,
-}
-
-function RiskBadge({ level }: { level: 'HIGH' | 'MEDIUM' | 'LOW' }) {
-  const map = {
-    HIGH:   { bg: '#fdecea', color: '#d32f2f' },
-    MEDIUM: { bg: '#fff3e0', color: '#f57c00' },
-    LOW:    { bg: '#e8f5e9', color: '#2e7d32' },
-  }
-  const { bg, color } = map[level]
-  return (
-    <span style={{ background: bg, color, fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20, letterSpacing: 0.5, textTransform: 'uppercase' }}>
-      {level}
-    </span>
-  )
-}
-
-/* ── Mock data ── */
-const forecastDays = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri']
-const forecastData = forecastDays.map((day, i) => ({
-  day,
-  High: [15, 16, 17, 18, 17, 16, 17][i],
-  Low:  [2,  3,  4,  5,  4,  3,  4][i],
-}))
+import RiskBadge from '../../components/RiskBadge'
+import { CURRENT_WEATHER, FORECAST_7DAY, ADVISORIES, ALERTS, DEMO_USER, MY_CROPS } from '../../data/mockData'
 
 export default function Dashboard() {
   const navigate = useNavigate()
+  const urgent = ADVISORIES.filter(a => a.urgent)
+  const unread = ALERTS.filter(a => !a.read)
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-
-      {/* ── Welcome banner ── */}
-      <div style={{
-        background: C.greenDark,
-        borderRadius: 14,
-        padding: '22px 24px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-      }}>
-        <div>
-          <span style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.5)', letterSpacing: 1.2, textTransform: 'uppercase' }}>
-            Your winter field briefing
+      {/* Welcome */}
+      <div style={{ background: 'linear-gradient(135deg,#14532D,#166534)', borderRadius: 16, padding: '24px 28px', color: '#fff' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
+          <div>
+            <p style={{ fontSize: 13, opacity: 0.75, marginBottom: 4 }}>Good evening,</p>
+            <h1 style={{ fontFamily: 'var(--f-serif)', fontSize: 26, fontWeight: 700 }}>👋 {DEMO_USER.name}</h1>
+            <p style={{ fontSize: 13, opacity: 0.75, marginTop: 4 }}>📍 {DEMO_USER.location}</p>
+          </div>
+          <div style={{ textAlign: 'right' }}>
+            <div style={{ fontFamily: 'var(--f-serif)', fontSize: 48, fontWeight: 700, lineHeight: 1 }}>{CURRENT_WEATHER.temp}°C</div>
+            <div style={{ fontSize: 12, opacity: 0.7 }}>Updated {CURRENT_WEATHER.updatedAt}</div>
+          </div>
+        </div>
+        <div style={{ marginTop: 16, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <RiskBadge level={CURRENT_WEATHER.frostRisk} size="lg" />
+          <span style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', fontSize: 13, padding: '5px 12px', borderRadius: 20 }}>
+            💧 {CURRENT_WEATHER.humidity}% humidity
           </span>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 26, color: '#fff', margin: '4px 0 6px', fontWeight: 700 }}>
-            Welcome, Harpreet
-          </h2>
-          <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', display: 'flex', alignItems: 'center', gap: 4 }}>
-            📍 Sahnewal · Ludhiana · Punjab
+          <span style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', fontSize: 13, padding: '5px 12px', borderRadius: 20 }}>
+            💨 {CURRENT_WEATHER.wind} km/h wind
           </span>
         </div>
-        <button
-          onClick={() => navigate('/demo/weather')}
-          style={{
-            background: C.gold, color: '#fff', border: 'none',
-            borderRadius: 8, padding: '10px 18px',
-            fontSize: 13, fontWeight: 700, cursor: 'pointer',
-            display: 'flex', alignItems: 'center', gap: 6,
-            whiteSpace: 'nowrap',
-          }}
-        >
-          Unlock live weather →
-        </button>
       </div>
 
-      {/* Sample data label */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1, color: '#888', textTransform: 'uppercase' }}>
-          Illustrative sample data
-        </span>
-        <div style={{ flex: 1, height: 1, background: C.border }} />
-      </div>
-
-      {/* ── 4 Stat cards ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14 }}>
+      {/* Quick stats */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(160px,1fr))', gap: 14 }}>
         {[
-          {
-            Icon: Thermometer, label: 'Temperature', value: '12°C',
-            sub: 'Cloudy with fog', iconBg: '#e8f5e9', iconColor: C.greenMid,
-          },
-          {
-            Icon: Droplets, label: 'Humidity', value: '74%',
-            sub: 'High moisture', iconBg: '#e3f2fd', iconColor: '#1565c0',
-          },
-          {
-            Icon: Wind, label: 'Wind speed', value: '8 km/h',
-            sub: 'Light breeze', iconBg: '#f3f4f6', iconColor: '#6b7280',
-          },
-          {
-            Icon: Snowflake, label: 'Frost risk', value: 'HIGH',
-            sub: '2°C daily low', iconBg: '#fdecea', iconColor: '#d32f2f',
-            isRisk: true,
-          },
-        ].map(({ Icon, label, value, sub, iconBg, iconColor, isRisk }) => (
-          <div key={label} style={card}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 }}>
-              <span style={{ fontSize: 12, color: '#777', fontWeight: 500 }}>{label}</span>
-              <div style={{ background: iconBg, borderRadius: 8, padding: 7, display: 'flex' }}>
-                <Icon size={16} color={iconColor} strokeWidth={1.8} />
-              </div>
-            </div>
-            {isRisk ? (
-              <div>
-                <RiskBadge level="HIGH" />
-                <p style={{ fontSize: 11.5, color: '#888', marginTop: 6 }}>{sub}</p>
-              </div>
-            ) : (
-              <div>
-                <div style={{ fontSize: 26, fontWeight: 700, color: '#1a1a1a', fontFamily: "'Playfair Display', serif" }}>
-                  {value}
-                </div>
-                <p style={{ fontSize: 11.5, color: '#888', marginTop: 2 }}>{sub}</p>
-              </div>
-            )}
+          { icon: '🌡️', label: "Tonight's low", value: '1.2°C', sub: 'Coldest at 4 AM', color: '#FEE2E2' },
+          { icon: '⏱️', label: 'Hours at risk', value: '6 hrs', sub: 'Below 2°C threshold', color: '#FEF3C7' },
+          { icon: '🌾', label: 'Crops tracked', value: MY_CROPS.length.toString(), sub: 'Active this season', color: '#D1FAE5' },
+          { icon: '🔔', label: 'Unread alerts', value: unread.length.toString(), sub: 'Requires attention', color: '#DBEAFE' },
+        ].map(({ icon, label, value, sub, color }) => (
+          <div key={label} style={{ background: '#fff', borderRadius: 12, padding: '18px 16px', border: '1px solid #E5E7EB', borderTop: `4px solid ${color}` }}>
+            <div style={{ fontSize: 24, marginBottom: 8 }}>{icon}</div>
+            <div style={{ fontFamily: 'var(--f-serif)', fontSize: 24, fontWeight: 700, color: '#14532D' }}>{value}</div>
+            <div style={{ fontSize: 12, fontWeight: 600, color: '#374151', marginTop: 2 }}>{label}</div>
+            <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 2 }}>{sub}</div>
           </div>
         ))}
       </div>
 
-      {/* ── Bottom two columns ── */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-
-        {/* Weekly forecast chart */}
-        <div style={card}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-            <div>
-              <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 16, fontWeight: 600, color: '#1a1a1a' }}>
-                Weekly forecast
-              </h3>
-              <p style={{ fontSize: 11.5, color: '#888', marginTop: 2 }}>Sat → Fri temperature range</p>
+        {/* 7-day forecast */}
+        <div style={{ background: '#fff', borderRadius: 14, padding: 20, border: '1px solid #E5E7EB' }}>
+          <h3 style={{ fontFamily: 'var(--f-serif)', fontSize: 16, fontWeight: 600, marginBottom: 16, color: '#14532D' }}>📅 7-Day Forecast</h3>
+          {FORECAST_7DAY.map(day => (
+            <div key={day.day} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #F3F4F6' }}>
+              <span style={{ width: 48, fontSize: 13, fontWeight: 600, color: '#374151' }}>{day.day}</span>
+              <span style={{ fontSize: 20 }}>{day.icon}</span>
+              <span style={{ fontSize: 12, color: '#6B7280', flex: 1, marginLeft: 10 }}>{day.condition}</span>
+              <span style={{ fontSize: 13, color: '#374151' }}>{day.low}° / {day.high}°</span>
             </div>
-            <span style={{ fontSize: 9, fontWeight: 700, background: '#fff3e0', color: '#f57c00', borderRadius: 4, padding: '2px 6px', letterSpacing: 0.5 }}>
-              SAMPLE
-            </span>
-          </div>
-
-          <ResponsiveContainer width="100%" height={160}>
-            <LineChart data={forecastData} margin={{ top: 4, right: 8, left: -18, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-              <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#888' }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: '#888' }} axisLine={false} tickLine={false} domain={[0, 22]} />
-              <Tooltip
-                contentStyle={{ borderRadius: 8, border: '1px solid #e0e5e0', fontSize: 12 }}
-                formatter={(v, name) => [`${v as number}°C`, name as string]}
-              />
-              <Legend wrapperStyle={{ fontSize: 11, paddingTop: 8 }} />
-              <Line type="monotone" dataKey="High" stroke={C.greenDark} strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 5 }} />
-              <Line type="monotone" dataKey="Low" stroke="#2196f3" strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 5 }} />
-            </LineChart>
-          </ResponsiveContainer>
-
-          <a
-            onClick={() => navigate('/demo/weather')}
-            style={{ fontSize: 12.5, color: C.greenMid, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3, marginTop: 10 }}
-          >
-            View forecast values <ChevronRight size={13} />
-          </a>
+          ))}
         </div>
 
-        {/* Right column */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-
-          {/* Recommended actions */}
-          <div style={card}>
-            <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 15, fontWeight: 600, color: '#1a1a1a', marginBottom: 12 }}>
-              Recommended actions
-            </h3>
-            {[
-              { icon: '🌡️', title: 'Review the lowest temperatures', link: 'Check the forecast →', to: '/demo/risk' },
-              { icon: '💧', title: 'Check before irrigating',          link: 'Read the advisory →', to: '/demo/advisory' },
-            ].map(({ icon, title, link, to }) => (
-              <div key={title} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', borderBottom: `1px solid ${C.border}` }}>
-                <span style={{ fontSize: 20 }}>{icon}</span>
-                <div style={{ flex: 1 }}>
-                  <p style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a' }}>{title}</p>
-                </div>
-                <a
-                  onClick={() => navigate(to)}
-                  style={{ fontSize: 12, color: C.greenMid, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
-                >
-                  {link}
-                </a>
-              </div>
-            ))}
+        {/* Urgent advisories */}
+        <div style={{ background: '#fff', borderRadius: 14, padding: 20, border: '1px solid #E5E7EB' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+            <h3 style={{ fontFamily: 'var(--f-serif)', fontSize: 16, fontWeight: 600, color: '#14532D' }}>📋 Tonight's Actions</h3>
+            <button onClick={() => navigate('/dashboard/advisory')} style={{ fontSize: 12, color: '#14532D', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>View all →</button>
           </div>
-
-          {/* My crops */}
-          <div style={card}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-              <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 15, fontWeight: 600, color: '#1a1a1a' }}>
-                My crops
-              </h3>
-              <a
-                onClick={() => navigate('/demo/crops')}
-                style={{ fontSize: 12, color: C.greenMid, fontWeight: 600, cursor: 'pointer' }}
-              >
-                Manage crops →
-              </a>
+          {urgent.map(a => (
+            <div key={a.id} style={{ background: a.urgent ? '#FFF7ED' : '#F9FAFB', border: `1px solid ${a.urgent ? '#FED7AA' : '#E5E7EB'}`, borderRadius: 10, padding: '12px 14px', marginBottom: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>
+                <span style={{ fontSize: 13, fontWeight: 600, color: '#1C1C1C' }}>{a.title}</span>
+                {a.urgent && <span style={{ fontSize: 10, background: '#FEE2E2', color: '#DC2626', padding: '2px 7px', borderRadius: 10, fontWeight: 700, flexShrink: 0, marginLeft: 8 }}>URGENT</span>}
+              </div>
+              <p style={{ fontSize: 12, color: '#6B7280', lineHeight: 1.5 }}>{a.body.slice(0, 90)}…</p>
+              <p style={{ fontSize: 10, color: '#9CA3AF', marginTop: 6 }}>🌾 {a.crop} · {a.source}</p>
             </div>
-            {[
-              { name: 'Wheat',   stage: 'Vegetative', risk: 'HIGH'   as const },
-              { name: 'Mustard', stage: 'Flowering',  risk: 'HIGH'   as const },
-            ].map(({ name, stage, risk }) => (
-              <div key={name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 0', borderBottom: `1px solid ${C.border}` }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: 18 }}>🌱</span>
-                  <div>
-                    <p style={{ fontSize: 13, fontWeight: 600, color: '#1a1a1a' }}>{name}</p>
-                    <p style={{ fontSize: 11, color: '#888' }}>{stage}</p>
-                  </div>
-                </div>
-                <RiskBadge level={risk} />
-              </div>
-            ))}
-          </div>
+          ))}
+        </div>
+      </div>
 
-          {/* Recent notifications */}
-          <div style={card}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-              <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 15, fontWeight: 600, color: '#1a1a1a' }}>
-                Recent notifications
-              </h3>
-              <a
-                onClick={() => navigate('/demo/notifications')}
-                style={{ fontSize: 12, color: C.greenMid, fontWeight: 600, cursor: 'pointer' }}
-              >
-                View all →
-              </a>
-            </div>
-            {[
-              { title: 'Sample · High frost potential', time: '2 hrs ago', icon: '🔔' },
-              { title: 'Sample · Cold spell watch',     time: '8 hrs ago', icon: '🔔' },
-              { title: 'Crop-care reminder',            time: 'Yesterday', icon: '🔔' },
-            ].map(({ title, time, icon }) => (
-              <div key={title} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 0', borderBottom: `1px solid ${C.border}` }}>
-                <span style={{ fontSize: 16 }}>{icon}</span>
-                <div style={{ flex: 1 }}>
-                  <p style={{ fontSize: 12.5, fontWeight: 500, color: '#1a1a1a' }}>{title}</p>
-                  <p style={{ fontSize: 11, color: '#aaa' }}>{time}</p>
+      {/* My crops */}
+      <div style={{ background: '#fff', borderRadius: 14, padding: 20, border: '1px solid #E5E7EB' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+          <h3 style={{ fontFamily: 'var(--f-serif)', fontSize: 16, fontWeight: 600, color: '#14532D' }}>🌾 My Crops Tonight</h3>
+          <button onClick={() => navigate('/dashboard/crops')} style={{ fontSize: 12, color: '#14532D', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>Manage →</button>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 14 }}>
+          {MY_CROPS.map(crop => {
+            const risk = CURRENT_WEATHER.temp <= crop.threshold ? 'HIGH' : CURRENT_WEATHER.temp <= crop.threshold + 3 ? 'MEDIUM' : 'LOW'
+            return (
+              <div key={crop.id} style={{ background: '#F9FAFB', borderRadius: 10, padding: '14px 16px', border: '1px solid #E5E7EB' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 }}>
+                  <div style={{ fontSize: 28 }}>{crop.emoji}</div>
+                  <RiskBadge level={risk} size="sm" />
                 </div>
-                <Bell size={13} color="#aaa" strokeWidth={1.5} />
+                <div style={{ fontSize: 15, fontWeight: 600, color: '#14532D' }}>{crop.name}</div>
+                <div style={{ fontSize: 12, color: '#6B7280', marginTop: 2 }}>Stage: {crop.stage}</div>
+                <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 4 }}>Threshold: {crop.threshold}°C · Sown: {crop.sowDate}</div>
               </div>
-            ))}
-          </div>
+            )
+          })}
         </div>
       </div>
     </div>
