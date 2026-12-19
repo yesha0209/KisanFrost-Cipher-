@@ -1,89 +1,62 @@
 /**
- * GET /v1/subscriptions/confirm?token=...
- * Activates a PENDING subscription. Single-use token.
+ * GET /v1/subscriptions/confirm?token=
+ * Self-contained Lambda — no workspace imports.
  */
-
 import type { APIGatewayProxyEventV2 } from "aws-lambda";
-import { Logger } from "@aws-lambda-powertools/logger";
-import { SSMClient, GetParameterCommand } from "@aws-sdk/client-ssm";
+import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+import { DynamoDBDocumentClient, GetCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
+import { createHmac, timingSafeEqual } from "crypto";
 
-import {
-  verifyToken,
-  getItem,
-  updateItem,
-  Keys,
-  ttlFromDays,
-  redirect,
-  badRequest,
-  serverError,
-} from "@kisanfrost/shared";
+const REGION = process.env.AWS_REGION ?? "ap-southeast-2";
+const TABLE = process.env.DYNAMODB_TABLE ?? "kisanfrost-dev";
+const FRONTEND_URL = process.env.FRONTEND_URL ?? "http://localhost:5173";
+const HMAC_SECRET = process.env.HMAC_SECRET ?? "kisanfrost-dev-secret-change-in-prod";
+const TOKEN_EXPIRY = 24 * 60 * 60;
 
-const logger = new Logger({ serviceName: "confirm" });
-const ssm = new SSMClient({ region: process.env.AWS_REGION ?? "ap-south-1" });
+const ddb = DynamoDBDocumentClient.from(new DynamoDBClient({ region: REGION }));
 
-const FRONTEND_URL = process.env.FRONTEND_URL ?? "https://www.kisanfrost.in";
-
-let hmacSecret: string | undefined;
-async function ensureHmacSecret() {
-  if (hmacSecret) return;
-  const r = await ssm.send(
-    new GetParameterCommand({
-      Name: process.env.HMAC_SECRET_PARAM ?? "/kisanfrost/hmac-secret",
-      WithDecryption: true,
-    })
-  );
-  hmacSecret = r.Parameter?.Value ?? "";
-  process.env.HMAC_SECRET = hmacSecret;
+function verifyToken(token: string) {
+  try {
+    const [encoded, sig] = token.split(".");
+    if (!encoded || !sig) return null;
+    const expected = createHmac("sha256", HMAC_SECRET).update(encoded).digest("base64url");
+    const a = Buffer.from(sig, "base64url"), b = Buffer.from(expected, "base64url");
+    if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+    const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as { subscriberId: string; purpose: string; issuedAt: number };
+    if (Math.floor(Date.now() / 1000) - payload.issuedAt > TOKEN_EXPIRY) return null;
+    return payload;
+  } catch { return null; }
 }
 
 export const handler = async (event: APIGatewayProxyEventV2) => {
-  const requestId = event.requestContext.requestId;
+  const token = event.queryStringParameters?.token;
+  if (!token) return { statusCode: 302, headers: { Location: `${FRONTEND_URL}/subscribe/error?code=MISSING_TOKEN` }, body: "" };
 
-  try {
-    await ensureHmacSecret();
-    const token = event.queryStringParameters?.token;
+  const payload = verifyToken(token);
+  if (!payload || payload.purpose !== "CONFIRM")
+    return { statusCode: 302, headers: { Location: `${FRONTEND_URL}/subscribe/error?code=INVALID_TOKEN` }, body: "" };
 
-    if (!token) {
-      return redirect(`${FRONTEND_URL}/subscribe/error?code=MISSING_TOKEN`);
-    }
+  const sub = await ddb.send(new GetCommand({ TableName: TABLE, Key: { PK: `SUB#${payload.subscriberId}`, SK: "PROFILE" } }));
+  if (!sub.Item) return { statusCode: 302, headers: { Location: `${FRONTEND_URL}/subscribe/error?code=NOT_FOUND` }, body: "" };
+  if (sub.Item["status"] === "ACTIVE") return { statusCode: 302, headers: { Location: `${FRONTEND_URL}/subscribe/success?already=true` }, body: "" };
+  if (sub.Item["status"] !== "PENDING") return { statusCode: 302, headers: { Location: `${FRONTEND_URL}/subscribe/error?code=INVALID_STATUS` }, body: "" };
 
-    const payload = verifyToken(token);
-    if (!payload || payload.purpose !== "CONFIRM") {
-      return redirect(`${FRONTEND_URL}/subscribe/error?code=INVALID_TOKEN`);
-    }
+  await ddb.send(new UpdateCommand({
+    TableName: TABLE,
+    Key: { PK: `SUB#${payload.subscriberId}`, SK: "PROFILE" },
+    UpdateExpression: "SET #s = :active, #u = :now REMOVE #ttl",
+    ExpressionAttributeNames: { "#s": "status", "#u": "updatedAt", "#ttl": "ttl" },
+    ExpressionAttributeValues: { ":active": "ACTIVE", ":now": new Date().toISOString() },
+  }));
 
-    // Fetch subscriber
-    const sub = await getItem<{ status: string }>(
-      Keys.subscriber(payload.subscriberId)
-    );
+  // Also update email index
+  await ddb.send(new UpdateCommand({
+    TableName: TABLE,
+    Key: { PK: `EMAIL#${sub.Item["emailHash"]}`, SK: "PROFILE" },
+    UpdateExpression: "SET #s = :active REMOVE #ttl",
+    ExpressionAttributeNames: { "#s": "status", "#ttl": "ttl" },
+    ExpressionAttributeValues: { ":active": "ACTIVE" },
+  }));
 
-    if (!sub) {
-      return redirect(`${FRONTEND_URL}/subscribe/error?code=NOT_FOUND`);
-    }
-
-    if (sub.status === "ACTIVE") {
-      // Already confirmed — idempotent
-      return redirect(`${FRONTEND_URL}/subscribe/success?already=true`);
-    }
-
-    if (sub.status !== "PENDING") {
-      return redirect(`${FRONTEND_URL}/subscribe/error?code=INVALID_STATUS`);
-    }
-
-    // Activate and remove the PENDING TTL
-    const now = new Date().toISOString();
-    await updateItem(
-      Keys.subscriber(payload.subscriberId),
-      "SET #status = :active, #updatedAt = :now REMOVE #ttl",
-      { "#status": "status", "#updatedAt": "updatedAt", "#ttl": "ttl" },
-      { ":active": "ACTIVE", ":now": now }
-    );
-
-    logger.info("Subscription confirmed", { subscriberId: payload.subscriberId });
-
-    return redirect(`${FRONTEND_URL}/subscribe/success`);
-  } catch (error) {
-    logger.error("Confirm failed", { error });
-    return redirect(`${FRONTEND_URL}/subscribe/error?code=SERVER_ERROR`);
-  }
+  return { statusCode: 302, headers: { Location: `${FRONTEND_URL}/subscribe/success` }, body: "" };
 };

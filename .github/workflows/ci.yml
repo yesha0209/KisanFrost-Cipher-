@@ -8,7 +8,7 @@ on:
 
 env:
   NODE_VERSION: "22"
-  AWS_REGION: ap-south-1
+  AWS_REGION: ap-southeast-2
 
 jobs:
   # ─── Lint, typecheck, test ──────────────────────────────────────────────────

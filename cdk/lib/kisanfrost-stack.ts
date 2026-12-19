@@ -9,7 +9,7 @@
  * - SNS operator alarm topic
  * - CloudWatch alarms and dashboard
  * - WAF Web ACL
- * Region: ap-south-1 (Mumbai)
+ * Region: ap-southeast-2 (Mumbai)
  */
 
 import * as cdk from "aws-cdk-lib";

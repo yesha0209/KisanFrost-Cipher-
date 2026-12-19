@@ -23,7 +23,7 @@ import {
 const logger = new Logger({ serviceName: "pipeline-send-alerts" });
 const metrics = new Metrics({ namespace: "KisanFrost", serviceName: "pipeline" });
 
-const REGION = process.env.AWS_REGION ?? "ap-south-1";
+const REGION = process.env.AWS_REGION ?? "ap-southeast-2";
 const FROM_EMAIL = process.env.FROM_EMAIL ?? "alerts@kisanfrost.in";
 const API_URL = process.env.API_URL ?? "https://api.kisanfrost.in";
 const ses = new SESClient({ region: REGION });

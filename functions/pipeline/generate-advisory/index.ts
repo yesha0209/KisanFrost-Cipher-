@@ -26,7 +26,7 @@ import {
 const logger = new Logger({ serviceName: "pipeline-generate-advisory" });
 const metrics = new Metrics({ namespace: "KisanFrost", serviceName: "pipeline" });
 
-const REGION = process.env.AWS_REGION ?? "ap-south-1";
+const REGION = process.env.AWS_REGION ?? "ap-southeast-2";
 const MODEL_ID = process.env.BEDROCK_MODEL_ID ?? "anthropic.claude-3-haiku-20240307-v1:0";
 const GUARDRAIL_ID = process.env.BEDROCK_GUARDRAIL_ID ?? "";
 const GUARDRAIL_VERSION = process.env.BEDROCK_GUARDRAIL_VERSION ?? "DRAFT";

@@ -12,7 +12,7 @@ import {
   DecryptCommand,
 } from "@aws-sdk/client-kms";
 
-const REGION = process.env.AWS_REGION ?? "ap-south-1";
+const REGION = process.env.AWS_REGION ?? "ap-southeast-2";
 const KMS_KEY_ID = process.env.KMS_KEY_ID ?? "";
 const HMAC_SECRET = process.env.HMAC_SECRET ?? ""; // loaded from SSM at cold start
 const TOKEN_EXPIRY_SECONDS = 24 * 60 * 60; // 24 hours

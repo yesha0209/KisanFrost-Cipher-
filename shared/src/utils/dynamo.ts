@@ -19,7 +19,7 @@ import {
   type QueryCommandInput,
 } from "@aws-sdk/lib-dynamodb";
 
-const REGION = process.env.AWS_REGION ?? "ap-south-1";
+const REGION = process.env.AWS_REGION ?? "ap-southeast-2";
 const TABLE = process.env.DYNAMODB_TABLE ?? "kisanfrost";
 
 const raw = new DynamoDBClient({ region: REGION });

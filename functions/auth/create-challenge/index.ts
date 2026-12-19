@@ -17,7 +17,7 @@ import {
 } from "@kisanfrost/shared";
 
 const logger = new Logger({ serviceName: "auth-create-challenge" });
-const ses = new SESClient({ region: process.env.AWS_REGION ?? "ap-south-1" });
+const ses = new SESClient({ region: process.env.AWS_REGION ?? "ap-southeast-2" });
 const FROM_EMAIL = process.env.FROM_EMAIL ?? "otp@kisanfrost.in";
 const OTP_EXPIRY_MINUTES = 10;
 
