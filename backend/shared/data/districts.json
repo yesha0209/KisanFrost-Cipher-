@@ -1,0 +1,531 @@
+[
+{
+"state": "PB",
+"code": "ASR",
+"name": "Amritsar",
+"lat": 31.634,
+"lon": 74.872
+},
+{
+"state": "PB",
+"code": "LDH",
+"name": "Ludhiana",
+"lat": 30.901,
+"lon": 75.857
+},
+{
+"state": "PB",
+"code": "PTA",
+"name": "Patiala",
+"lat": 30.34,
+"lon": 76.387
+},
+{
+"state": "PB",
+"code": "JLD",
+"name": "Jalandhar",
+"lat": 31.326,
+"lon": 75.576
+},
+{
+"state": "PB",
+"code": "BTA",
+"name": "Bathinda",
+"lat": 30.21,
+"lon": 74.945
+},
+{
+"state": "PB",
+"code": "MGA",
+"name": "Moga",
+"lat": 30.818,
+"lon": 75.171
+},
+{
+"state": "PB",
+"code": "FZR",
+"name": "Fazilka",
+"lat": 30.401,
+"lon": 74.028
+},
+{
+"state": "HR",
+"code": "KNL",
+"name": "Karnal",
+"lat": 29.686,
+"lon": 76.991
+},
+{
+"state": "HR",
+"code": "HIS",
+"name": "Hisar",
+"lat": 29.149,
+"lon": 75.722
+},
+{
+"state": "HR",
+"code": "AMB",
+"name": "Ambala",
+"lat": 30.378,
+"lon": 76.776
+},
+{
+"state": "HR",
+"code": "PNP",
+"name": "Panipat",
+"lat": 29.391,
+"lon": 76.967
+},
+{
+"state": "HR",
+"code": "SRS",
+"name": "Sirsa",
+"lat": 29.534,
+"lon": 75.028
+},
+{
+"state": "UP",
+"code": "AGR",
+"name": "Agra",
+"lat": 27.177,
+"lon": 78.008
+},
+{
+"state": "UP",
+"code": "LKO",
+"name": "Lucknow",
+"lat": 26.847,
+"lon": 80.946
+},
+{
+"state": "UP",
+"code": "VNS",
+"name": "Varanasi",
+"lat": 25.318,
+"lon": 82.974
+},
+{
+"state": "UP",
+"code": "MRT",
+"name": "Meerut",
+"lat": 28.984,
+"lon": 77.706
+},
+{
+"state": "UP",
+"code": "KNP",
+"name": "Kanpur",
+"lat": 26.449,
+"lon": 80.331
+},
+{
+"state": "UP",
+"code": "MDA",
+"name": "Moradabad",
+"lat": 28.839,
+"lon": 78.776
+},
+{
+"state": "MH",
+"code": "PNE",
+"name": "Pune",
+"lat": 18.52,
+"lon": 73.857
+},
+{
+"state": "MH",
+"code": "NGP",
+"name": "Nagpur",
+"lat": 21.146,
+"lon": 79.088
+},
+{
+"state": "MH",
+"code": "NMD",
+"name": "Nanded",
+"lat": 19.138,
+"lon": 77.321
+},
+{
+"state": "MH",
+"code": "AUR",
+"name": "Aurangabad",
+"lat": 19.877,
+"lon": 75.343
+},
+{
+"state": "MH",
+"code": "NSK",
+"name": "Nashik",
+"lat": 19.998,
+"lon": 73.79
+},
+{
+"state": "GJ",
+"code": "AHM",
+"name": "Ahmedabad",
+"lat": 23.023,
+"lon": 72.571
+},
+{
+"state": "GJ",
+"code": "RJK",
+"name": "Rajkot",
+"lat": 22.304,
+"lon": 70.802
+},
+{
+"state": "GJ",
+"code": "SRT",
+"name": "Surat",
+"lat": 21.17,
+"lon": 72.831
+},
+{
+"state": "GJ",
+"code": "BVN",
+"name": "Bhavnagar",
+"lat": 21.752,
+"lon": 72.152
+},
+{
+"state": "RJ",
+"code": "JIP",
+"name": "Jaipur",
+"lat": 26.912,
+"lon": 75.787
+},
+{
+"state": "RJ",
+"code": "JDH",
+"name": "Jodhpur",
+"lat": 26.239,
+"lon": 73.024
+},
+{
+"state": "RJ",
+"code": "BKN",
+"name": "Bikaner",
+"lat": 28.022,
+"lon": 73.312
+},
+{
+"state": "RJ",
+"code": "KOT",
+"name": "Kota",
+"lat": 25.182,
+"lon": 75.831
+},
+{
+"state": "MP",
+"code": "BHO",
+"name": "Bhopal",
+"lat": 23.26,
+"lon": 77.413
+},
+{
+"state": "MP",
+"code": "IDR",
+"name": "Indore",
+"lat": 22.72,
+"lon": 75.858
+},
+{
+"state": "MP",
+"code": "JBP",
+"name": "Jabalpur",
+"lat": 23.166,
+"lon": 79.942
+},
+{
+"state": "MP",
+"code": "GWL",
+"name": "Gwalior",
+"lat": 26.218,
+"lon": 78.182
+},
+{
+"state": "UK",
+"code": "DDN",
+"name": "Dehradun",
+"lat": 30.317,
+"lon": 78.032
+},
+{
+"state": "UK",
+"code": "HLD",
+"name": "Haridwar",
+"lat": 29.945,
+"lon": 78.164
+},
+{
+"state": "UK",
+"code": "NNT",
+"name": "Nainital",
+"lat": 29.381,
+"lon": 79.461
+},
+{
+"state": "WB",
+"code": "BRD",
+"name": "Barddhaman",
+"lat": 23.232,
+"lon": 87.862
+},
+{
+"state": "WB",
+"code": "MDA",
+"name": "Murshidabad",
+"lat": 24.183,
+"lon": 88.27
+},
+{
+"state": "WB",
+"code": "HGL",
+"name": "Hooghly",
+"lat": 22.896,
+"lon": 88.395
+},
+{
+"state": "BR",
+"code": "PAT",
+"name": "Patna",
+"lat": 25.594,
+"lon": 85.138
+},
+{
+"state": "BR",
+"code": "GYA",
+"name": "Gaya",
+"lat": 24.797,
+"lon": 85.0
+},
+{
+"state": "BR",
+"code": "MZF",
+"name": "Muzaffarpur",
+"lat": 26.121,
+"lon": 85.391
+},
+{
+"state": "DL",
+"code": "DL1",
+"name": "Central Delhi",
+"lat": 28.651,
+"lon": 77.228
+},
+{
+"state": "DL",
+"code": "DL2",
+"name": "South Delhi",
+"lat": 28.527,
+"lon": 77.218
+},
+{
+"state": "DL",
+"code": "DL3",
+"name": "North Delhi",
+"lat": 28.73,
+"lon": 77.195
+},
+{
+"state": "AP",
+"code": "VJA",
+"name": "Vijayawada",
+"lat": 16.5062,
+"lon": 80.648,
+"hq": true
+},
+{
+"state": "AR",
+"code": "ITA",
+"name": "Itanagar",
+"lat": 27.0844,
+"lon": 93.6053,
+"hq": true
+},
+{
+"state": "AS",
+"code": "GAU",
+"name": "Guwahati",
+"lat": 26.1445,
+"lon": 91.7362,
+"hq": true
+},
+{
+"state": "CG",
+"code": "RPR",
+"name": "Raipur",
+"lat": 21.2514,
+"lon": 81.6296,
+"hq": true
+},
+{
+"state": "GA",
+"code": "PNJ",
+"name": "Panaji",
+"lat": 15.4909,
+"lon": 73.8278,
+"hq": true
+},
+{
+"state": "HP",
+"code": "SML",
+"name": "Shimla",
+"lat": 31.1048,
+"lon": 77.1734,
+"hq": true
+},
+{
+"state": "JH",
+"code": "RNC",
+"name": "Ranchi",
+"lat": 23.3441,
+"lon": 85.3096,
+"hq": true
+},
+{
+"state": "KA",
+"code": "BLR",
+"name": "Bengaluru",
+"lat": 12.9716,
+"lon": 77.5946,
+"hq": true
+},
+{
+"state": "KL",
+"code": "TVM",
+"name": "Thiruvananthapuram",
+"lat": 8.5241,
+"lon": 76.9366,
+"hq": true
+},
+{
+"state": "MN",
+"code": "IMP",
+"name": "Imphal",
+"lat": 24.817,
+"lon": 93.9368,
+"hq": true
+},
+{
+"state": "ML",
+"code": "SHL",
+"name": "Shillong",
+"lat": 25.5788,
+"lon": 91.8933,
+"hq": true
+},
+{
+"state": "MZ",
+"code": "AJL",
+"name": "Aizawl",
+"lat": 23.7271,
+"lon": 92.7176,
+"hq": true
+},
+{
+"state": "NL",
+"code": "KOH",
+"name": "Kohima",
+"lat": 25.6747,
+"lon": 94.1086,
+"hq": true
+},
+{
+"state": "OD",
+"code": "BBS",
+"name": "Bhubaneswar",
+"lat": 20.2961,
+"lon": 85.8245,
+"hq": true
+},
+{
+"state": "SK",
+"code": "GTK",
+"name": "Gangtok",
+"lat": 27.3389,
+"lon": 88.6065,
+"hq": true
+},
+{
+"state": "TN",
+"code": "MAA",
+"name": "Chennai",
+"lat": 13.0827,
+"lon": 80.2707,
+"hq": true
+},
+{
+"state": "TS",
+"code": "HYD",
+"name": "Hyderabad",
+"lat": 17.385,
+"lon": 78.4867,
+"hq": true
+},
+{
+"state": "TR",
+"code": "AGT",
+"name": "Agartala",
+"lat": 23.8315,
+"lon": 91.2868,
+"hq": true
+},
+{
+"state": "AN",
+"code": "IXZ",
+"name": "Port Blair",
+"lat": 11.6234,
+"lon": 92.7265,
+"hq": true
+},
+{
+"state": "CH",
+"code": "CHD",
+"name": "Chandigarh",
+"lat": 30.7333,
+"lon": 76.7794,
+"hq": true
+},
+{
+"state": "DN",
+"code": "DMN",
+"name": "Daman",
+"lat": 20.3974,
+"lon": 72.8328,
+"hq": true
+},
+{
+"state": "JK",
+"code": "SXR",
+"name": "Srinagar",
+"lat": 34.0837,
+"lon": 74.7973,
+"hq": true
+},
+{
+"state": "LA",
+"code": "LEH",
+"name": "Leh",
+"lat": 34.1526,
+"lon": 77.5771,
+"hq": true
+},
+{
+"state": "LD",
+"code": "KVT",
+"name": "Kavaratti",
+"lat": 10.5669,
+"lon": 72.642,
+"hq": true
+},
+{
+"state": "PY",
+"code": "PNY",
+"name": "Puducherry",
+"lat": 11.9416,
+"lon": 79.8083,
+"hq": true
+}
+]

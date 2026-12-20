@@ -1,125 +1,32 @@
-﻿# 🌾 KisanFrost — Winter Crop Protection Advisory
+# KisanFrost
 
-A production-grade, serverless advisory service that alerts Indian farmers about frost and cold-wave risks in their regional language.
+Cold-night (frost) advisory for farmers across India, in English, Hindi and Punjabi.
 
-**Suitable for government handover** — secure, auditable, DPDP Act 2023 compliant, data stays in India.
+- `frontend/`  YOUR site (your Tailwind UI file, now `src/App.tsx`), connected to the backend. Your untouched original is `src/App.original.tsx.txt`
+- `backend/`   AWS SAM: Lambda (Node 22) + HTTP API + DynamoDB + SES + EventBridge schedule
+- `backend/shared/`  crop data, weather client and risk engine, used by BOTH the Lambdas and the browser
 
----
+If `VITE_API_URL` is empty the site runs on your sample data (mock mode), exactly like your original.
+With it set, the backend provides: accounts (sign up, sign in, profile, delete account), crops journal, live district forecast and frost risk per crop, notifications (created by the scheduled job), reports (past 7 nights), a rule-based assistant, settings, and email alerts.
 
-## Architecture
+### API (all JSON, `{data}` or `{error:{code,message}}`)
+POST /v1/auth/signup, /v1/auth/login  |  GET/PUT/DELETE /v1/me  |  GET/POST /v1/crops, PUT/DELETE /v1/crops/{id}
+GET /v1/notifications, POST /v1/notifications/read  |  GET /v1/overview, /v1/reports  |  POST /v1/assistant
+Public: GET /v1/forecast?state&district&crops, /v1/risk, /v1/lens, /v1/track-record, /v1/metadata/*, POST /v1/subscriptions
+Signed-in routes send `Authorization: Bearer <token>` (30-day signed token). Passwords are hashed with scrypt; 8 wrong logins lock an account for 15 minutes.
 
-See [`docs/architecture.md`](docs/architecture.md) for the full Mermaid diagram and Architecture Decision Records.
+## Run locally (no AWS needed)
+    cd backend  && npm install --legacy-peer-deps && npm test && npm run local     # API on :8787, in-memory
+    cd frontend && npm install --legacy-peer-deps && echo VITE_API_URL=http://localhost:8787 > .env.local && npm run dev   # open http://localhost:5173
+    # real-weather check from your own machine:  cd backend && npm run smoke
 
-**Key design decisions:**
-- Risk level (LOW/MEDIUM/HIGH) is computed by a **deterministic rule engine** — fully auditable, never by AI
-- **Bedrock (Claude)** is used only to rewrite pre-approved guidance text into the farmer's language
-- Advisory text is **cached** by (crop, state, risk, language, version) — Bedrock cost is nearly flat regardless of subscriber count
-- **Data stays in `ap-south-1` (Mumbai)** — DPDP Act 2023 compliance
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Runtime | Node.js 22, TypeScript |
-| Infrastructure | AWS CDK (TypeScript) |
-| Compute | AWS Lambda |
-| API | API Gateway HTTP API + WAF |
-| Database | DynamoDB (single-table, KMS encrypted, PITR) |
-| Auth | Cognito (OTP for farmers, password for admin) |
-| AI | Amazon Bedrock — Claude via Converse API + Guardrails |
-| Email | Amazon SES (double opt-in) |
-| Pipeline | Step Functions + EventBridge Scheduler |
-| Queue | SQS with DLQ |
-| Observability | CloudWatch + X-Ray + CloudTrail |
-| Region | `ap-south-1` (Mumbai) |
-
-## Monorepo Structure
-
-```
-KisanFrost/
-├── shared/              # Shared types, Zod schemas, risk engine, utils
-│   └── src/
-│       ├── types/       # TypeScript interfaces
-│       ├── schemas/     # Zod validators for every API endpoint
-│       ├── risk-engine/ # Pure deterministic risk assessment
-│       └── utils/       # DynamoDB helpers, crypto, weather provider
-├── functions/           # Lambda functions
-│   ├── subscriptions/   # POST /v1/subscriptions
-│   ├── confirm/         # GET /v1/subscriptions/confirm
-│   ├── unsubscribe/     # GET /v1/unsubscribe
-│   ├── risk/            # GET /v1/risk
-│   ├── metadata/        # GET /v1/metadata/*
-│   ├── health/          # GET /v1/health
-│   ├── admin/           # Admin endpoints
-│   ├── farmer/          # Farmer self-service API (/v1/me/*)
-│   ├── pipeline/        # Nightly pipeline steps
-│   │   ├── fetch-weather/
-│   │   ├── assess-risk/
-│   │   ├── generate-advisory/
-│   │   └── send-alerts/
-│   └── auth/            # Cognito OTP custom auth
-│       ├── define-challenge/
-│       ├── create-challenge/
-│       └── verify-challenge/
-├── cdk/                 # CDK infrastructure stack
-├── seed/                # Seed data (states, districts, crops, guidance)
-├── tests/               # Unit and integration tests
-├── docs/                # Architecture, cost estimates, runbook
-└── .github/workflows/   # CI/CD pipeline
-```
-
-## API Endpoints
-
-### Public
-| Method | Path | Description |
-|---|---|---|
-| POST | `/v1/subscriptions` | Subscribe with double opt-in |
-| GET | `/v1/subscriptions/confirm?token=` | Confirm email |
-| GET | `/v1/unsubscribe?token=` | One-click unsubscribe |
-| GET | `/v1/risk?state=&district=&crop=` | Current risk (cached 30 min) |
-| GET | `/v1/metadata/states` | All 28 states + 8 UTs |
-| GET | `/v1/metadata/districts?state=` | Districts with coordinates |
-| GET | `/v1/metadata/crops?state=` | Crops with local names |
-| GET | `/v1/health` | Liveness check |
-
-### Farmer (Cognito JWT required)
-| Method | Path | Description |
-|---|---|---|
-| GET | `/v1/me` | Profile |
-| PATCH | `/v1/me` | Update preferences |
-| GET/POST | `/v1/me/fields` | List/add crop fields (max 5) |
-| PUT/DELETE | `/v1/me/fields/{fieldId}` | Edit/remove field |
-| GET | `/v1/me/dashboard` | Risk per field + 5-day outlook |
-| GET | `/v1/me/alerts` | Alert history |
-| GET | `/v1/me/weather?fieldId=` | 48-hour weather + danger zone |
-| POST | `/v1/me/alerts/pause` | Pause alerts until date |
-| GET | `/v1/me/export` | Download all data (DPDP right to access) |
-| DELETE | `/v1/me` | Erase account (DPDP right to erasure) |
-
-## Supported Languages
-Hindi (hi) · Marathi (mr) · Punjabi (pa) · Gujarati (gu) · Bengali (bn) · Tamil (ta) · Telugu (te) · Kannada (kn) · English (en)
-
-## Cost Estimates
-See [`docs/cost-estimate.md`](docs/cost-estimate.md)
-- 10,000 subscribers: **~$7/month**
-- 100,000 subscribers: **~$47/month**
-- 1,000,000 subscribers: **~$426/month**
-
-## Getting Started
-
-```bash
-# Install dependencies
-npm install
-
-# Run tests
-npm test
-
-# Deploy to dev
-cd cdk && npx cdk deploy KisanFrostStack-dev
-```
-
----
-
-> ⚠️ Guidance templates in `seed/data/guidance-sample.json` are marked **SAMPLE** and must be reviewed and approved by agriculture domain experts (ICAR / KVK) before production use.
-
-> ⚠️ This service provides advisory information only. It is not a substitute for advice from your local Krishi Vigyan Kendra (KVK).
+## Honest limits
+- Crop cold limits and guidance text are SAMPLE values from the prototype and are labelled so everywhere. Have ICAR / a state agricultural university / a KVK review them before real use.
+- Hindi and Punjabi text needs a native-speaker review (`frontend/src/i18n.ts`).
+- Forecast is district level (about 10 km model grid), not the exact field.
+- The assistant is rule-based (no AI model): it only restates the forecast, thresholds and sample guidance, so it cannot invent advice and costs nothing.
+- No password reset yet (needs verified SES email); no email verification at sign-up.
+- Your sample crop names map to the six catalogued crops; other crop names are stored but get no risk rating (we do not guess).
+- Not tested in the build environment: live Open-Meteo calls, real SES email, a real `sam deploy`.
+- Email only (no SMS: India DLT rules). SES starts in sandbox mode.
+See DEPLOY.md to put it on AWS.
