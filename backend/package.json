@@ -1,0 +1,25 @@
+{
+  "name": "kisanfrost-backend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "KisanFrost API: AWS SAM, Lambda (Node 22, TypeScript), DynamoDB, SES, EventBridge",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "sam build",
+    "local": "esbuild local/server.ts --bundle --platform=node --format=esm --packages=external --outfile=.local/server.mjs && node .local/server.mjs",
+    "smoke": "esbuild local/smoke.ts --bundle --platform=node --format=esm --outfile=.local/smoke.mjs && node .local/smoke.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1194.0",
+    "@aws-sdk/client-sesv2": "^3.1194.0",
+    "@aws-sdk/lib-dynamodb": "^3.1194.0",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
